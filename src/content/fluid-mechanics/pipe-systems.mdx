@@ -1,0 +1,48 @@
+## The energy equation
+
+Between any two points along a streamline of steady, incompressible flow:
+
+$$
+\frac{p_1}{\rho g} + \frac{V_1^2}{2g} + z_1 + h_{\text{pump}} = \frac{p_2}{\rho g} + \frac{V_2^2}{2g} + z_2 + h_f + h_m
+$$
+
+The three terms on each side are the pressure head, the velocity head and the elevation.
+Together they make the **total head** $H$. With no pump and no losses, this is Bernoulli's equation.
+
+- The **energy grade line** (EGL) plots $H$. It only falls along a pipe, by friction and at fittings, and it jumps up at a pump.
+- The **hydraulic grade line** (HGL) sits $V^2/2g$ below it. The gap between the HGL and the pipe is the pressure head. Where the HGL drops below the pipe, the pressure there is below atmospheric.
+
+## Losses
+
+Friction in a pipe of length $L$ and diameter $D$ follows Darcy–Weisbach:
+
+$$
+h_f = f\,\frac{L}{D}\,\frac{V^2}{2g}, \qquad Re = \frac{\rho V D}{\mu}
+$$
+
+- Laminar flow ($Re < 2000$): $f = 64/Re$. This is Hagen–Poiseuille, and $h_f$ grows linearly with $Q$.
+- Turbulent flow ($Re > 4000$): $f$ comes from Colebrook–White and depends on the relative roughness $\varepsilon/D$.
+
+$$
+\frac{1}{\sqrt{f}} = -2\log_{10}\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{Re\sqrt{f}}\right)
+$$
+
+Fittings add minor losses $h_m = \sum K\,V^2/2g$. The sandbox adds the exit loss ($K = 1$) automatically wherever a pipe discharges into a tank or as a free jet, because that velocity head is not recovered.
+
+## Networks and pumps
+
+At every junction, **continuity** holds: flow in equals flow out plus any demand.
+Around every loop, the head losses must add up. The sandbox solves both at once with Newton's method, the global gradient algorithm that EPANET uses.
+
+A pump adds head that falls with flow, $H_p = s^2 H_0 - (H_0/Q_{\max}^2)\,Q^2$, where $s$ is the speed ratio.
+The **system curve** is the head the network needs at each flow: the static lift plus losses that rise roughly as $Q^2$. The pump runs where the two curves cross.
+The affinity laws scale the pump curve with speed: $Q \propto N$, $H \propto N^2$, $P \propto N^3$.
+
+## Try this in class
+
+1. **Bernoulli.** Load *Reservoir draining through a pipe*, select pipe 1 and tick *Fixed friction factor* with $f = 0$. Remove the fittings. The exit velocity becomes $\sqrt{2gh}$, which is Torricelli. Then put the friction back.
+2. **Pressure below atmospheric.** In the series preset, drag J1 upward. When the HGL passes below the pipe, the pressure there goes negative (a siphon).
+3. **Laminar or turbulent?** Select the fluid (click empty space) and switch to SAE 30 oil. Watch $Re$ fall, the point on the Moody chart slide onto the $64/Re$ line, and the velocity profile turn parabolic.
+4. **Parallel pipes.** Close down the small branch by adding a globe valve. Its flow drops, and the other branch takes up the difference at the same head loss.
+5. **Three reservoirs.** Raise R2 until the flow in pipe 2 reverses. At that moment the junction head equals R2's level.
+6. **Operating point.** In *Pumped lift*, reduce the pump speed. The operating point slides down the system curve. Below about 79% speed the pump can no longer lift water into the tank.

@@ -1,0 +1,44 @@
+## What the sandbox solves
+
+Every mass moves along one horizontal line and is measured from its static equilibrium position.
+Springs and dampers can join two masses, or a mass and a wall. From the drawing, the sandbox assembles
+
+$$
+\mathbf{M}\ddot{\mathbf{x}} + \mathbf{C}\dot{\mathbf{x}} + \mathbf{K}\mathbf{x} = \mathbf{F}(t)
+$$
+
+An element of stiffness $k$ between masses $i$ and $j$ adds $+k$ to $K_{ii}$ and $K_{jj}$, and $-k$ to $K_{ij}$ and $K_{ji}$.
+When one end is a wall, only the diagonal term remains. Dampers fill $\mathbf{C}$ in the same way.
+
+The time response is integrated with the classical fourth-order Runge–Kutta method (RK4).
+Natural frequencies and mode shapes come from the undamped eigenproblem $\det(\mathbf{K} - \omega^2\mathbf{M}) = 0$.
+
+## Single degree of freedom
+
+$$
+\omega_n = \sqrt{\frac{k}{m}}, \qquad \zeta = \frac{c}{2\sqrt{km}}, \qquad \omega_d = \omega_n\sqrt{1-\zeta^2}
+$$
+
+- $\zeta < 1$: underdamped. The mass oscillates at $\omega_d$ inside an envelope $e^{-\zeta\omega_n t}$.
+- $\zeta = 1$: critically damped. This is the fastest return without overshoot.
+- $\zeta > 1$: overdamped. The return is slow and does not oscillate.
+
+Under a harmonic force $F_0\sin\omega t$, the steady-state amplitude is
+
+$$
+X = \frac{F_0/k}{\sqrt{(1-r^2)^2 + (2\zeta r)^2}}, \qquad r = \frac{\omega}{\omega_n}
+$$
+
+## Several degrees of freedom
+
+Each natural frequency $\omega_i$ has a mode shape $\boldsymbol{\phi}_i$: the fixed ratio in which all the masses move together.
+Any free vibration is a combination of the modes.
+Damping keeps the modes uncoupled only when it is proportional, $\mathbf{C} = \alpha\mathbf{M} + \beta\mathbf{K}$.
+
+## Try this in class
+
+1. **Critical damping.** Load *1-DOF damped free vibration*, select the damper and raise $c$ to $c_c = 2\sqrt{km} = 40$ N·s/m. Then go past it.
+2. **Resonance.** Load *1-DOF forced*. Select the force and sweep $\omega$ either side of $\omega_n$. Compare the plotted peak with the formula for $X$.
+3. **Pure modes.** Load *2-DOF fixed–fixed* and set $x_0 = (50, 50)$ mm, then $(50, -50)$ mm. Each start excites one mode only. Compare with the **Shape** animations.
+4. **Beats.** In the 2-DOF system, lower the coupling spring $k_2$ to 10 N/m. Energy passes slowly back and forth between the two masses.
+5. **Vibration absorber.** Load *Tuned vibration absorber*. The main mass $m_1$ settles to rest while $m_2$ absorbs the force. Detune $k_2$ and watch $m_1$ start to move.

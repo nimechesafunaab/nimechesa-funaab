@@ -1,0 +1,55 @@
+## Sign convention
+
+Loads are drawn positive **downward**, and applied couples positive **counter-clockwise**.
+Inside the beam, shear $V$ is the sum of the upward forces to the left of a cut, so it is positive when it would turn a segment clockwise.
+The bending moment $M$ is positive when **sagging** (concave up). Deflection $v$ is positive upward, so a sagging beam shows $v < 0$.
+
+## Equilibrium, then the diagrams
+
+For a statically determinate beam, two equations give the reactions:
+
+$$
+\sum F_y = 0, \qquad \sum M_A = 0
+$$
+
+Going along the beam from the left, the load, shear and moment are linked by
+
+$$
+\frac{dV}{dx} = -w(x), \qquad \frac{dM}{dx} = V
+$$
+
+- A point load makes $V$ jump by the load and puts a kink in $M$.
+- A uniform load makes $V$ linear and $M$ parabolic. A triangular load makes them quadratic and cubic.
+- $M$ has a turning point where $V = 0$. That is where to look for $M_{\max}$.
+- An applied couple makes $M$ jump: a clockwise couple raises $M$, a counter-clockwise one lowers it.
+
+## Stress and deflection
+
+The largest bending stress is at the fibre farthest from the neutral axis:
+
+$$
+\sigma_{\max} = \frac{|M|_{\max}\, c}{I} = \frac{|M|_{\max}}{Z}, \qquad n = \frac{\sigma_y}{\sigma_{\max}}
+$$
+
+The elastic curve follows from $EI\,\dfrac{d^2v}{dx^2} = M(x)$, with $v = 0$ at every support and $\dfrac{dv}{dx} = 0$ at a fixed end.
+
+| Case | $M_{\max}$ | $v_{\max}$ |
+|---|---|---|
+| Simply supported, central load $P$ | $PL/4$ | $PL^3/48EI$ |
+| Simply supported, uniform load $w$ | $wL^2/8$ | $5wL^4/384EI$ |
+| Cantilever, end load $P$ | $PL$ | $PL^3/3EI$ |
+| Cantilever, uniform load $w$ | $wL^2/2$ | $wL^4/8EI$ |
+
+## When statics is not enough
+
+A propped cantilever or a continuous beam has more unknown reactions than equilibrium equations.
+The extra equations come from **compatibility**: the beam cannot move at its supports.
+The sandbox solves every beam with the stiffness method, so determinate and indeterminate beams work the same way.
+
+## Try this in class
+
+1. **Where is M largest?** Load *Simply supported, central point load* and drag $P_1$ slowly toward a support. Watch $M_{\max} = Pab/L$ fall and the peak follow the load.
+2. **Zero shear means peak moment.** Load the triangular preset and hover over the point where the shear diagram crosses zero. Check it is at $L/\sqrt{3}$.
+3. **Overhangs reduce sagging.** In *Overhanging beam*, raise the tip load until the moment between the supports turns negative. The beam now hogs between them.
+4. **One support changes everything.** Turn the cantilever into a propped cantilever by adding a roller at the free end. Compare the deflection, then switch support A between fixed and pin.
+5. **Shape matters.** Keep the loads fixed and switch the section from rectangle to I-section at the same depth. $\sigma_{\max}$ barely changes while the area drops. Then try a timber beam and watch $n$.

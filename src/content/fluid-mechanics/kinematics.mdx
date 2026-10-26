@@ -1,0 +1,100 @@
+## Describing a flow
+
+Kinematics describes how fluid moves, without asking what forces move it. Everything starts from the velocity field
+
+$$
+\mathbf{V} = u\,\mathbf{i} + v\,\mathbf{j} + w\,\mathbf{k}, \qquad u, v, w \text{ functions of } x, y, z, t
+$$
+
+A particle's acceleration has a **local** part, which appears when the field changes with time, and a **convective** part, which appears when the particle moves to where the velocity is different:
+
+$$
+a_x = \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z}
+$$
+
+The same pattern gives $a_y$ (with $v$) and $a_z$ (with $w$).
+
+## Continuity in three dimensions
+
+Take a small box $dx\,dy\,dz$, the **control volume** in the sandbox. Mass enters the face at $x$ at the rate $\rho u\,dy\,dz$ and leaves the face at $x + dx$ at the rate $\left[\rho u + \frac{\partial(\rho u)}{\partial x}dx\right]dy\,dz$. Adding all three pairs of faces, the net outflow must equal the rate at which the mass inside falls:
+
+$$
+\frac{\partial \rho}{\partial t} + \frac{\partial (\rho u)}{\partial x} + \frac{\partial (\rho v)}{\partial y} + \frac{\partial (\rho w)}{\partial z} = 0
+$$
+
+For an incompressible fluid this becomes
+
+$$
+\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0
+$$
+
+A velocity field that satisfies it is called a **possible flow**.
+
+## Velocity potential and stream function
+
+The sandbox follows R.K. Bansal's signs.
+
+- **Velocity potential.** $u = -\dfrac{\partial \phi}{\partial x}$, $v = -\dfrac{\partial \phi}{\partial y}$, $w = -\dfrac{\partial \phi}{\partial z}$. It exists only if the flow is **irrotational**.
+- **Stream function.** $u = -\dfrac{\partial \psi}{\partial y}$, $v = \dfrac{\partial \psi}{\partial x}$. It exists for any two-dimensional flow that satisfies continuity. The discharge between two streamlines is $\psi_2 - \psi_1$.
+
+Along an **equipotential line** ($\phi$ = const) and a **streamline** ($\psi$ = const) the slopes are
+
+$$
+\left.\frac{dy}{dx}\right|_{\phi} = -\frac{u}{v}, \qquad \left.\frac{dy}{dx}\right|_{\psi} = \frac{v}{u}
+$$
+
+Their product is $-1$, so the two families cross at right angles and form the **flow net**. White, Fox and Çengel use the opposite signs ($u = \partial\phi/\partial x = \partial\psi/\partial y$). The pictures are identical; only the signs of the values change.
+
+## Types of motion
+
+A small square of fluid can do four things at once, and the sandbox's dyed square shows each of them:
+
+| Motion | Rate |
+|---|---|
+| Translation | $u$, $v$ |
+| Linear deformation (stretching) | $\dfrac{\partial u}{\partial x}$, $\dfrac{\partial v}{\partial y}$ |
+| Angular deformation (shearing) | $\dfrac{1}{2}\left(\dfrac{\partial v}{\partial x} + \dfrac{\partial u}{\partial y}\right)$ |
+| Rotation | $\omega_z = \dfrac{1}{2}\left(\dfrac{\partial v}{\partial x} - \dfrac{\partial u}{\partial y}\right)$ |
+
+**Vorticity** is twice the rotation, $2\omega_z$. A flow with $\omega = 0$ everywhere is **irrotational**, and a small paddle wheel floating in it does not turn.
+
+## Circulation
+
+Circulation is the line integral of velocity round a closed curve, taken anticlockwise:
+
+$$
+\Gamma = \oint \mathbf{V}\cdot d\mathbf{s} = \iint \left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right) dA = \iint 2\omega_z\, dA
+$$
+
+The second form is Stokes' theorem. For a small loop, circulation = vorticity × area. Round a free vortex, every loop that encloses the centre has the same $\Gamma$, and a loop that does not enclose it has $\Gamma = 0$.
+
+## Elementary flows
+
+They can be added together (superposed), because the continuity and Laplace equations are linear.
+
+| Flow | $\psi$ | $\phi$ |
+|---|---|---|
+| Uniform, $U$ along $x$ | $-Uy$ | $-Ux$ |
+| Source $q$ (sink: $q < 0$) | $-\dfrac{q\theta}{2\pi}$ | $-\dfrac{q}{2\pi}\ln r$ |
+| Free vortex $\Gamma$ | $\dfrac{\Gamma}{2\pi}\ln r$ | $-\dfrac{\Gamma\theta}{2\pi}$ |
+| Doublet $\mu$ | $\dfrac{\mu\sin\theta}{2\pi r}$ | $-\dfrac{\mu\cos\theta}{2\pi r}$ |
+| Forced vortex $\omega$ | $\dfrac{\omega r^2}{2}$ | none (rotational) |
+
+- **Uniform flow + source** gives a Rankine half-body. The stagnation point is $q/(2\pi U)$ upstream, and the body is $q/U$ wide far downstream.
+- **Uniform flow + doublet** gives a cylinder of radius $a = \sqrt{\mu/2\pi U}$. The surface speed is $2U\sin\theta$.
+- **Adding a vortex** moves the stagnation points to $\sin\theta_s = \Gamma/(4\pi U a)$ and gives a lift of $\rho U \Gamma$ per unit span (Kutta–Joukowski). This is why a spinning ball curves.
+
+## Try this in class
+
+1. **Type a textbook field.** Add a typed field, enter $\psi = 2xy$, and click the point $(2, 3)$. Read off $u = -4$, $v = 6$ and $|V| = 7.21$. The equipotentials appear because the flow is irrotational.
+2. **Is it a possible flow?** Type $u = x^2 + y^2 + z^2$, $v = xy^2 - yz^2 + xy$ and $w = 0$. The continuity badge turns red. Now try $w = -3xz - 2xyz + z^3/3$.
+3. **Free against forced.** In *Free vortex*, the paddle wheels circle the centre without turning. In *Forced vortex*, they spin at $\omega$. Compare the dyed squares, and in 3D compare the dimple with the paraboloid.
+4. **Straight yet rotational.** In *Shear flow* the streamlines are straight, but the square shears and turns, and there is no velocity potential.
+5. **Stokes' theorem.** Drag a loop on and off a free vortex. $\Gamma$ jumps between the vortex strength and zero. In a forced vortex it grows with the loop's area instead.
+6. **Unsteady flow.** In *Pulsing source*, tick "Stream/path lines". The dashed streamline, the thin pathlines and the dye streaklines from the same rake separate. Set the pulse amplitude to zero and they coincide.
+
+## How the sandbox computes
+
+- **Elementary flows** use the exact formulas above. Typed fields are parsed safely (never run as code). Their derivatives are taken by fourth-order central differences.
+- **ψ and φ from a typed velocity** are integrated from the centre of the table, so they are fixed only up to a constant, as in a textbook answer. Whether they exist is checked at sample points across the table.
+- **The 3D free surface** comes from Bernoulli's equation when the flow is irrotational, so it dips where the water is fast. For a lone forced or Rankine vortex it comes from the pressure of solid-body rotation. Any other rotational flow is drawn flat, because Bernoulli's constant then changes from one streamline to another.

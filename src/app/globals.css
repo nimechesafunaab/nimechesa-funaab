@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+/* Site hero pin. Keep in step with PIN_QUERY in lib/site/gsap.ts. */
+@custom-variant pin (@media (prefers-reduced-motion: no-preference) and (min-height: 560px));
+
+@theme {
+  --animate-marquee: marquee 48s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Gear-rack teeth along the top edge of a panel: put it on a 14px-tall strip of the panel's colour. */
+@utility rack-edge {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 14h5l4.5-11.5Q10.5 0 13 0h2q2.5 0 3.5 2.5L23 14h5z'/%3E%3C/svg%3E")
+    left bottom / 28px 14px repeat-x;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-archivo);
+  --color-tangerine: var(--tangerine);
+  --color-tangerine-700: var(--tangerine-700);
+  --color-fern: var(--fern);
+  --color-maroon: var(--maroon);
+  --color-ink: var(--ink);
+  --color-steel: var(--steel);
+  --color-paper: var(--paper);
+  --color-rule: var(--rule);
+  --color-light-bronze: var(--light-bronze);
+  --color-mauve-bark: var(--mauve-bark);
+  --color-vanilla-custard: var(--vanilla-custard);
+  --color-chocolate: var(--chocolate);
+  --color-spicy-paprika: var(--spicy-paprika);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* ── Viz tokens ───────────────────────────────────────────────────────────
+   Categorical series use the validated reference palette in fixed order: mass i
+   keeps colour i in the 2D view, the 3D view and the time plot. */
+:root {
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  /* Hex (not oklch) because the 3D view hands these to three.js. */
+  --viz-surface: #fcfcfb;
+  --viz-grid: #e4e4e2;
+  --viz-ink: #333333; /* springs, dampers, walls */
+  --viz-muted: #7a7a78;
+  --viz-force: #d03b3b;
+  --viz-reaction: #15803d; /* support reactions, distinct from applied loads */
+  --viz-water: #b7d3f6;
+  --viz-water-flow: #1c5cab;
+  --viz-select: #0891b2;
+}
+
+.dark {
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+  --viz-surface: #121212;
+  --viz-grid: #2e2e2e;
+  --viz-ink: #f0f0ee;
+  --viz-muted: #a8a8a5;
+  --viz-force: #ff6b6b;
+  --viz-reaction: #4ade80;
+  --viz-water: #1c5cab;
+  --viz-water-flow: #b7d3f6;
+  --viz-select: #22d3ee;
+}
+
+/* ── Site brand tokens (the public site at /; MechLab has its own palette, see .lab-theme below).
+   White dominates. Accent weights: tangerine 65, fern 35, maroon 10.
+   Contrast on white: tangerine 2.45 is a fill only, always with ink text (7.45); use tangerine-700 for
+   tangerine text (4.72). Fern 5.07 works as text on white and with white text on it. Maroon 10.95. */
+:root {
+  --tangerine: #ff8427;
+  --tangerine-700: #c2500a;
+  --fern: #4f7942;
+  --maroon: #800000;
+  --ink: #1a1410;
+  --steel: #5f5852; /* secondary text, 7:1 on white */
+  --paper: #f7f4f1; /* off-white panels */
+  --rule: #e9e4df; /* hairlines */
+}
+
+/* ── MechLab palette (/lab). Applied by app/lab/layout.tsx as `.lab-theme` on its wrapper and on <html>
+   (so portalled menus match). It themes the UI chrome only: the --viz-* and --series-* tokens keep their
+   meanings (force red, reaction green, water blue) and stay in step between the 2D and 3D views.
+   Contrast: mauve bark 8.8 on white, white on mauve 8.5; chocolate 3.0 (focus rings only);
+   light bronze, vanilla custard and chocolate are fills with ink text; spicy paprika is 3.9 on white,
+   so error text uses its deeper shade (5.5). */
+:root {
+  --light-bronze: #db995a;
+  --mauve-bark: #654236;
+  --vanilla-custard: #d6d4a0;
+  --chocolate: #da7635;
+  --spicy-paprika: #e24e1b;
+}
+
+.lab-theme {
+  --background: #fbf9f1;
+  --foreground: #2a1c16;
+  --card: #ffffff;
+  --card-foreground: #2a1c16;
+  --popover: #ffffff;
+  --popover-foreground: #2a1c16;
+  --primary: var(--mauve-bark);
+  --primary-foreground: #fffbf2;
+  --secondary: #f2efdd;
+  --secondary-foreground: var(--mauve-bark);
+  --muted: #f2efdd;
+  --muted-foreground: #6f5b4f;
+  --accent: #f3e3cc;
+  --accent-foreground: var(--mauve-bark);
+  --destructive: #b83a10;
+  --border: #e3d9c2;
+  --input: #e3d9c2;
+  --ring: var(--chocolate);
+  --chart-1: var(--chocolate);
+  --chart-2: var(--mauve-bark);
+  --chart-3: var(--light-bronze);
+  --chart-4: var(--vanilla-custard);
+  --chart-5: var(--spicy-paprika);
+  --sidebar: #f7f3e6;
+  --sidebar-foreground: #2a1c16;
+  --sidebar-primary: var(--mauve-bark);
+  --sidebar-primary-foreground: #fffbf2;
+  --sidebar-accent: #f3e3cc;
+  --sidebar-accent-foreground: var(--mauve-bark);
+  --sidebar-border: #e3d9c2;
+  --sidebar-ring: var(--chocolate);
+}
+
+/* ── Presentation mode: larger type (everything is rem-based), higher contrast,
+   page chrome hidden. Toggled on <html> by store/uiState.ts. */
+html.presentation {
+  font-size: 125%;
+  --background: oklch(0.1 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.85 0 0);
+  --border: oklch(1 0 0 / 22%);
+}
+html.presentation [data-chrome] {
+  display: none !important;
+}
+/* The lab wrapper re-declares its tokens, so presentation mode re-darkens them there too, in mauve. */
+html.presentation.lab-theme,
+html.presentation .lab-theme {
+  --background: #1a110d;
+  --foreground: #fffbf2;
+  --card: #2a1c16;
+  --card-foreground: #fffbf2;
+  --popover: #2a1c16;
+  --popover-foreground: #fffbf2;
+  --primary: var(--light-bronze);
+  --primary-foreground: #1a110d;
+  --muted: #3a2820;
+  --muted-foreground: #eadfce;
+  --border: rgb(255 251 242 / 22%);
+  --input: rgb(255 251 242 / 28%);
+}
+
+/* Formula panel: left-aligned display maths that scrolls instead of overflowing. */
+.formula .katex-display {
+  margin: 0.25em 0;
+  text-align: left;
+}
+.formula .katex-display > .katex {
+  text-align: left;
+}

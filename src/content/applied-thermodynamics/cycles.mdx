@@ -1,0 +1,45 @@
+## A cycle is a chain of processes
+
+Each process holds one property constant and ends at a target: a pressure, a volume ratio, a temperature, an amount of heat, or "back to state 1".
+The sandbox finds every state from the one before it, then the heat and work of each step. With $q$ the heat added and $w$ the work done by the fluid, per unit mass:
+
+$$
+\text{closed (piston):}\; q - w = \Delta u, \qquad \text{steady flow:}\; q - w = \Delta h
+$$
+
+Over a whole cycle the fluid returns to where it started, so $\sum q = \sum w = w_{\text{net}}$, and
+
+$$
+\eta = \frac{w_{\text{net}}}{q_{\text{in}}} \;\le\; \eta_{\text{Carnot}} = 1 - \frac{T_{\min}}{T_{\max}}
+$$
+
+On both diagrams the enclosed area is the net work. On a T–s diagram, the area under a process line is its heat.
+
+## Air-standard cycles
+
+With constant specific heats (the cold-air standard, $k = c_p/c_v = 1.4$):
+
+| Cycle | Heat added at | Efficiency |
+|---|---|---|
+| Otto | constant volume | $1 - \dfrac{1}{r^{k-1}}$ |
+| Diesel | constant pressure | $1 - \dfrac{1}{r^{k-1}}\,\dfrac{r_c^k - 1}{k(r_c - 1)}$ |
+| Brayton | constant pressure (flow) | $1 - \dfrac{1}{r_p^{(k-1)/k}}$ |
+| Carnot | constant temperature | $1 - T_L/T_H$ |
+
+Real compressors and turbines are rated by isentropic efficiency. A compressor needs $(h_{2s} - h_1)/\eta_c$, and a turbine delivers $\eta_t(h_3 - h_{4s})$.
+Because a gas turbine's compressor absorbs a large share of the turbine's work (the back-work ratio), small losses cut $\eta$ sharply.
+
+## The Rankine cycle
+
+Water is pumped as a liquid, boiled and superheated, expanded through a turbine, and condensed.
+Pumping a liquid takes very little work ($w_p \approx v\,\Delta p$), so the back-work ratio is tiny.
+Steam properties here come from the IAPWS-IF97 formulation. The exit quality $x$ of the turbine matters in practice: wet steam erodes the last blades, and reheat raises $x$.
+
+## Try this in class
+
+1. **Compression ratio.** In *Otto*, select the compression and raise the compression ratio from 8 to 12. Compare $\eta$ with the closed form, and watch the clearance shrink in the 3D engine.
+2. **Otto against Diesel.** At the same compression ratio Otto is more efficient. Diesel engines win because they can run at $r = 16$–$20$ without knock.
+3. **Turbine inlet temperature.** In *Brayton*, drag state 3 up the T–s diagram. The loop grows and $w_{\text{net}}$ rises, but $\eta$ does not move: for the ideal cycle it depends only on $r_p$. Try the same drag in the next preset, where losses make $\eta$ rise with $T_3$.
+4. **Losses.** Load *Brayton with compressor and turbine losses* and lower $\eta_t$ to 75%. The net work falls to about a third of the ideal cycle's.
+5. **Condenser pressure.** In *Rankine*, lower the condenser pressure (state 1) from 75 kPa to 10 kPa. The efficiency jumps, but the turbine exit gets wetter.
+6. **Reheat.** Compare *Rankine with reheat* with a single-stage cycle at the same pressures, and look at the turbine exit quality.

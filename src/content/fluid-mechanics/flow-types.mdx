@@ -1,0 +1,81 @@
+## Six ways to classify a flow
+
+Each pair answers a different question about the velocity field $\mathbf{V}(x, y, z, t)$.
+
+| Pair | Question | Test |
+|---|---|---|
+| Steady / unsteady | Does it change with time at a fixed point? | steady: $\partial \mathbf{V}/\partial t = 0$ |
+| Uniform / non-uniform | Does it change from place to place along the flow? | uniform: $\partial \mathbf{V}/\partial s = 0$ |
+| Laminar / transitional / turbulent | Do the layers slide smoothly, or mix? | the Reynolds number $Re$ |
+| Compressible / incompressible | Does the density change? | liquids: no; gases: only above $M \approx 0.3$ |
+| Rotational / irrotational | Do fluid elements spin about their own axis? | irrotational: $\omega = 0$ |
+| 1D / 2D / 3D | How many space coordinates does the velocity depend on? | count them |
+
+The pairs are independent. Flow in a straight pipe with the valve held is *steady* and *uniform* (in the mean velocity), but it is also *rotational* because of the wall shear. Turbulent flow fluctuates all the time, but it is still called steady when its mean does not change.
+
+## Reynolds' experiment
+
+In 1883 Osborne Reynolds let water flow from a still tank through a glass tube, with a thin stream of dye at the entrance. At low speed the dye stayed a single thread. At higher speed it wavered, then burst and filled the tube. What decides it is the ratio of inertia to viscous forces:
+
+$$
+Re = \frac{\rho V D}{\mu}
+$$
+
+| $Re$ | Flow | Dye |
+|---|---|---|
+| below 2000 | laminar | one straight thread |
+| 2000 to 4000 | transitional | turbulent puffs come and go |
+| above 4000 | turbulent | mixed across the pipe |
+
+These limits assume ordinary disturbances. With a very still tank and a smooth entrance, Reynolds kept the flow laminar well above $Re = 10\,000$. Below about 2000, though, any disturbance dies out.
+
+## Continuity along a pipe
+
+Mass in equals mass out, so for every cross-section $\rho A V$ is the same. For a liquid, $\rho$ is constant:
+
+$$
+Q = A_1 V_1 = A_2 V_2
+$$
+
+Halving the diameter quarters the area, so $V$ rises four times. Because $Re\,D = 4\dot m/(\pi\mu)$ is fixed, $Re$ doubles. That is how a contraction can carry laminar flow into transition.
+
+A gas obeys $\rho_1 A_1 V_1 = \rho_2 A_2 V_2$. Its density falls as it speeds up: $\rho/\rho_0 = \left(1 + \tfrac{k-1}{2}M^2\right)^{-1/(k-1)}$. Below $M = 0.3$ the change is under 5%, so low-speed air is treated as incompressible.
+
+## Velocity profiles
+
+The fluid at the wall does not move. The shape of the profile across the pipe depends on the regime:
+
+$$
+\text{laminar: } u = 2V\left(1 - \frac{r^2}{R^2}\right), \qquad \text{turbulent: } u = u_{\max}\left(1 - \frac{r}{R}\right)^{1/n},\; n \approx 7
+$$
+
+The laminar profile is a parabola with $u_{\max} = 2V$. The turbulent one is much flatter, with $u_{\max} \approx 1.22V$ for $n = 7$, because eddies carry fast fluid towards the wall.
+
+Near the inlet the profile is still developing. A uniform core flows between boundary layers that grow until they meet, after the **entrance length**: about $0.06\,Re\,D$ for laminar flow and $4.4\,Re^{1/6} D$ for turbulent flow. Until then, the core is **irrotational** and the boundary layers are **rotational**.
+
+## Rotation and the paddle wheel
+
+A tiny paddle wheel carried by the flow turns at the local **rotation** $\omega$. The **vorticity** is twice the rotation:
+
+$$
+\omega_z = \frac{1}{2}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right), \qquad \text{vorticity} = 2\omega_z
+$$
+
+In a pipe, the fluid nearer the axis is faster, so a wheel above the axis turns anticlockwise and one below it turns clockwise. On the axis, and in the uniform core near the inlet, it does not turn at all.
+
+## Try this in class
+
+1. **Find the critical Reynolds number.** Load *laminar*, select nothing, and raise the inlet $Re$ slowly. Puffs start to appear just above 2000.
+2. **Open the valve.** In *Opening the valve*, the flow is unsteady while $Re$ climbs from 800 to 6000. Watch the badges change, and slow the clock to 0.25× when the thread breaks up.
+3. **See the profile.** In *Entrance region*, press **Dye line** a few times. Each line bends into the velocity profile as it travels: blunt near the inlet, a parabola once fully developed. Switch between **1D: V** and **2D: u(r)** to compare the two descriptions.
+4. **Spin the wheels.** Drag a paddle wheel from the axis to the wall. It turns faster as it nears the wall, in opposite directions above and below the axis.
+5. **Check continuity.** In *Contraction*, read $V$ at each end in the results and confirm $A_1V_1 = A_2V_2$.
+6. **Compressibility.** In *Air duct*, lower the flow until the badge says incompressible: that happens near $M = 0.3$.
+
+## How the sandbox models it
+
+- **Mean flow.** Continuity gives $V$ at every section. For a gas, the flow is isentropic and subsonic, so friction is ignored when finding $M$ and $\rho$.
+- **Entrance region.** The uniform core and growing boundary layers are a simple model that conserves mass. It is not a boundary-layer solution, and it is reset at any sudden change of diameter.
+- **Transition.** Between $Re$ 2000 and 4000, the flow is turbulent a fraction $\gamma = (Re - 2000)/2000$ of the time, in puffs about 20 diameters long that travel with the flow.
+- **Turbulence.** The eddies are synthetic: a sum of random, divergence-free Fourier modes with rms $u' = 0.16\,Re^{-1/8}\,V$. They are carried along by the mean flow. This makes the dye mix realistically, but it is not a Navier–Stokes solution.
+- **Display.** The radius is drawn stretched so the dye can be seen. The scale is shown in the view.

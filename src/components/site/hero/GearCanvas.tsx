@@ -2,7 +2,7 @@
 
 import { ContactShadows, Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useState, type RefObject } from "react";
+import { Suspense, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { GearModel } from "@/components/site/hero/GearModel";
 import { CAMERA_FAR, GearRig } from "@/components/site/hero/GearRig";
@@ -16,10 +16,14 @@ interface Props {
   onFallback: () => void; // frame rate stayed low even at DPR 1
 }
 
+// Consecutive low-fps samples (~2.5 s each) at DPR 1 before swapping to the still: about 7.5 s.
+const SLOW_SAMPLES_AT_FLOOR = 3;
+
 /** Live hero canvas. Loaded lazily (client only) by GearStage. */
 export default function GearCanvas({ motion, rpmRef, active, onReady, onFallback }: Props) {
   const maxDpr = Math.min(window.devicePixelRatio, 2);
   const [dpr, setDpr] = useState(Math.min(1.5, maxDpr));
+  const slowAtFloor = useRef(0);
 
   return (
     <Canvas
@@ -33,11 +37,18 @@ export default function GearCanvas({ motion, rpmRef, active, onReady, onFallback
         gl.toneMappingExposure = 0.95;
       }}
     >
-      {/* Dynamic DPR: step between 1 and the device ratio with the measured frame rate. */}
+      {/* Dynamic DPR: step between 1 and the device ratio with the measured frame rate. Give up on the live
+          gear only if the frame rate is still low with DPR already at 1 (drei's `flipflops` counts every
+          step, up or down, so a fast machine stepping up would trip it). */}
       <PerformanceMonitor
-        flipflops={3}
+        onIncline={() => {
+          slowAtFloor.current = 0;
+        }}
+        onDecline={({ factor }) => {
+          // factor steps by 0.1 in floating point, so "at the floor" is a small epsilon, not exactly 0.
+          if (factor < 0.05 && ++slowAtFloor.current >= SLOW_SAMPLES_AT_FLOOR) onFallback();
+        }}
         onChange={({ factor }) => setDpr(Math.min(maxDpr, Math.round((1 + factor) * 4) / 4))}
-        onFallback={onFallback}
       />
       <Suspense fallback={null}>
         <GearRig motion={motion} rpmRef={rpmRef}>

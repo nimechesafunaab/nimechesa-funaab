@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
+import { useLabShell } from "@/store/labShellState";
 import { useUiStore } from "@/store/uiState";
 
 export type Palette = ReturnType<typeof readPalette>;
@@ -22,11 +23,15 @@ function readPalette() {
   };
 }
 
-/** The viz palette, re-read when presentation mode flips the theme. */
+/** The viz palette, re-read when the theme or presentation mode flips the colours. */
 export function usePalette(): Palette {
   const presentation = useUiStore((s) => s.presentation);
-  return useMemo(() => {
-    void presentation; // dependency only: the CSS variables change with the theme
-    return readPalette();
-  }, [presentation]);
+  const theme = useLabShell((s) => s.theme);
+  const [palette, setPalette] = useState<Palette | null>(null);
+  // Read after LabThemeRoot has toggled .dark (its effect runs on the same change).
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setPalette(readPalette()));
+    return () => cancelAnimationFrame(id);
+  }, [presentation, theme]);
+  return palette ?? readPalette();
 }

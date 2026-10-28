@@ -10,8 +10,7 @@ export const useUiStore = create<UiState>((set) => ({
   presentation: false,
   setPresentation: (on) => {
     const root = document.documentElement;
-    root.classList.toggle("presentation", on);
-    root.classList.toggle("dark", on);
+    root.classList.toggle("presentation", on); // LabThemeRoot adds .dark while presenting
     if (on && !document.fullscreenElement) root.requestFullscreen?.().catch(() => {});
     if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
     set({ presentation: on });

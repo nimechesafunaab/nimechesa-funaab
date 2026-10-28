@@ -43,15 +43,15 @@ export function Workspace({ course, title, description, actions, toolbar, canvas
   const [tab, setTab] = useState(inspector[0]?.id);
 
   return (
-    <div className="flex flex-col lg:h-svh">
+    <div className="flex flex-col lg:h-svh" style={{ backgroundImage: "var(--glow)" }}>
       {/* Compact top bar */}
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b bg-card/70 px-3 py-2 lg:h-14 lg:flex-nowrap lg:py-0">
+      <header className="sticky top-0 z-20 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border/70 bg-card/75 px-4 py-2 backdrop-blur-xl lg:h-14 lg:flex-nowrap lg:py-0">
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-baseline gap-2">
-            <Link href={course.href} data-chrome className="shrink-0 text-xs text-muted-foreground hover:text-foreground">
+            <Link href={course.href} data-chrome className="shrink-0 text-xs font-medium text-muted-foreground hover:text-foreground">
               {course.name} /
             </Link>
-            <h1 className="truncate text-base font-semibold">{title}</h1>
+            <h1 className="truncate text-base font-semibold tracking-tight">{title}</h1>
           </div>
           {description && (
             <p className="truncate text-xs text-muted-foreground" title={description}>
@@ -66,7 +66,7 @@ export function Workspace({ course, title, description, actions, toolbar, canvas
             onClick={toggleInspector}
             aria-pressed={inspectorOpen}
             title={inspectorOpen ? "Hide inspector" : "Show inspector"}
-            className="hidden size-8 place-items-center rounded-md border bg-background text-muted-foreground hover:text-foreground lg:grid"
+            className="hidden size-8 place-items-center rounded-lg bg-card text-muted-foreground shadow-[var(--shadow-raised)] hover:text-foreground lg:grid"
           >
             {inspectorOpen ? <PanelRightClose className="size-4" /> : <PanelRightOpen className="size-4" />}
             <span className="sr-only">{inspectorOpen ? "Hide inspector" : "Show inspector"}</span>
@@ -78,13 +78,13 @@ export function Workspace({ course, title, description, actions, toolbar, canvas
         {/* Canvas column */}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 p-2 lg:p-3">
           {toolbar}
-          <div className="relative h-[55svh] min-h-80 overflow-hidden rounded-xl border bg-card lg:h-auto lg:min-h-0 lg:flex-1">
+          <div className="relative h-[55svh] min-h-80 overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)] lg:h-auto lg:min-h-0 lg:flex-1">
             {canvas}
           </div>
           {canvasFooter}
 
           {tray && tray.length > 0 && (
-            <section className="shrink-0 rounded-xl border bg-card">
+            <section className="shrink-0 rounded-2xl bg-card shadow-[var(--shadow-card)]">
               <button
                 type="button"
                 onClick={toggleTray}
@@ -116,16 +116,16 @@ export function Workspace({ course, title, description, actions, toolbar, canvas
           value={tab}
           onValueChange={setTab}
           className={cn(
-            "flex min-h-0 flex-col border-t bg-card lg:w-[24rem] lg:shrink-0 lg:border-t-0 lg:border-l",
+            "flex min-h-0 flex-col border-t bg-card lg:my-3 lg:mr-3 lg:w-[24rem] lg:shrink-0 lg:rounded-2xl lg:border-t-0 lg:shadow-[var(--shadow-card)]",
             !inspectorOpen && "lg:hidden",
           )}
         >
-          <Tabs.List aria-label="Inspector" className="flex shrink-0 gap-1 border-b px-2 pt-2">
+          <Tabs.List aria-label="Inspector" className="m-2.5 flex shrink-0 gap-1 rounded-xl bg-muted p-1">
             {inspector.map((t) => (
               <Tabs.Trigger
                 key={t.id}
                 value={t.id}
-                className="-mb-px rounded-t-md border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground"
+                className="flex-1 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-[var(--shadow-raised)]"
               >
                 {t.label}
               </Tabs.Trigger>

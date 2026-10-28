@@ -15,7 +15,7 @@ export function ViewToggle({ value, onChange }: { value: ViewMode; onChange: (mo
           onClick={() => onChange(mode)}
           className={cn(
             "h-7 rounded-md px-3 text-sm font-semibold transition-colors",
-            value === mode ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+            value === mode ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {mode.toUpperCase()}

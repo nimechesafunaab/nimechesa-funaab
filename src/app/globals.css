@@ -36,11 +36,9 @@
   --color-steel: var(--steel);
   --color-paper: var(--paper);
   --color-rule: var(--rule);
-  --color-light-bronze: var(--light-bronze);
-  --color-mauve-bark: var(--mauve-bark);
-  --color-vanilla-custard: var(--vanilla-custard);
-  --color-chocolate: var(--chocolate);
-  --color-spicy-paprika: var(--spicy-paprika);
+  --color-graphite: var(--graphite);
+  --color-mech-amber: var(--amber);
+  --color-mech-amber-700: var(--amber-700);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -222,51 +220,125 @@
 }
 
 /* ── MechLab palette (/lab). Applied by app/lab/layout.tsx as `.lab-theme` on its wrapper and on <html>
-   (so portalled menus match). It themes the UI chrome only: the --viz-* and --series-* tokens keep their
-   meanings (force red, reaction green, water blue) and stay in step between the 2D and 3D views.
-   Contrast: mauve bark 8.8 on white, white on mauve 8.5; chocolate 3.0 (focus rings only);
-   light bronze, vanilla custard and chocolate are fills with ink text; spicy paprika is 3.9 on white,
-   so error text uses its deeper shade (5.5). */
+   (so portalled menus match). Weights: white 60, graphite #1E212B 20, amber #FA9614 20.
+   Graphite is the ink and the sidebar; amber is the accent (active states, focus, highlights).
+   Contrast: graphite on white 16.2; graphite on amber 7.9; white on amber is only 2.1, so amber always
+   carries graphite text. The --viz-* and --series-* tokens keep their meanings and flip with .dark. */
 :root {
-  --light-bronze: #db995a;
-  --mauve-bark: #654236;
-  --vanilla-custard: #d6d4a0;
-  --chocolate: #da7635;
-  --spicy-paprika: #e24e1b;
+  --graphite: #1e212b;
+  --amber: #fa9614;
+  --amber-700: #b86400; /* amber as text on white: 4.6 */
 }
 
 .lab-theme {
-  --background: #fbf9f1;
-  --foreground: #2a1c16;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --background: #f6f6f7;
+  --foreground: var(--graphite);
   --card: #ffffff;
-  --card-foreground: #2a1c16;
+  --card-foreground: var(--graphite);
   --popover: #ffffff;
-  --popover-foreground: #2a1c16;
-  --primary: var(--mauve-bark);
-  --primary-foreground: #fffbf2;
-  --secondary: #f2efdd;
-  --secondary-foreground: var(--mauve-bark);
-  --muted: #f2efdd;
-  --muted-foreground: #6f5b4f;
-  --accent: #f3e3cc;
-  --accent-foreground: var(--mauve-bark);
-  --destructive: #b83a10;
-  --border: #e3d9c2;
-  --input: #e3d9c2;
-  --ring: var(--chocolate);
-  --chart-1: var(--chocolate);
-  --chart-2: var(--mauve-bark);
-  --chart-3: var(--light-bronze);
-  --chart-4: var(--vanilla-custard);
-  --chart-5: var(--spicy-paprika);
-  --sidebar: #f7f3e6;
-  --sidebar-foreground: #2a1c16;
-  --sidebar-primary: var(--mauve-bark);
-  --sidebar-primary-foreground: #fffbf2;
-  --sidebar-accent: #f3e3cc;
-  --sidebar-accent-foreground: var(--mauve-bark);
-  --sidebar-border: #e3d9c2;
-  --sidebar-ring: var(--chocolate);
+  --popover-foreground: var(--graphite);
+  --primary: var(--graphite);
+  --primary-foreground: #ffffff;
+  --secondary: #eeeff2;
+  --secondary-foreground: var(--graphite);
+  --muted: #eeeff2;
+  --muted-foreground: #5d6170;
+  --accent: #fff1dc;
+  --accent-foreground: var(--graphite);
+  --destructive: #c2341b;
+  --border: #e4e5ea;
+  --input: #dcdee4;
+  --ring: var(--amber);
+  --chart-1: var(--amber);
+  --chart-2: var(--graphite);
+  --chart-3: #f7b955;
+  --chart-4: #8a8fa0;
+  --chart-5: #c2341b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3b3f4c;
+  --sidebar-primary: rgb(250 150 20 / 13%); /* active item: an amber tint with graphite text and an amber bar */
+  --sidebar-primary-foreground: var(--graphite);
+  --sidebar-accent: #f2f3f6;
+  --sidebar-accent-foreground: var(--graphite);
+  --sidebar-border: #ececf0;
+  --sidebar-ring: var(--amber);
+  /* Depth: a hairline highlight, a contact shadow and a soft ambient one. */
+  --shadow-card: 0 0 0 1px rgb(30 33 43 / 6%), 0 1px 2px rgb(30 33 43 / 5%), 0 12px 32px -16px rgb(30 33 43 / 18%);
+  --shadow-raised: 0 0 0 1px rgb(30 33 43 / 8%), 0 1px 1px rgb(30 33 43 / 6%), 0 2px 6px -2px rgb(30 33 43 / 10%);
+  --glow: radial-gradient(1200px 420px at 70% -120px, rgb(250 150 20 / 9%), transparent 70%);
+  --scroll-thumb: rgb(30 33 43 / 18%);
+  --scroll-thumb-hover: rgb(30 33 43 / 32%);
+}
+
+html.dark.lab-theme,
+html.dark .lab-theme {
+  --background: #14161d;
+  --foreground: #eceef2;
+  --card: var(--graphite);
+  --card-foreground: #eceef2;
+  --popover: #232733;
+  --popover-foreground: #eceef2;
+  --primary: var(--amber);
+  --primary-foreground: var(--graphite);
+  --secondary: #2a2e3a;
+  --secondary-foreground: #eceef2;
+  --muted: #2a2e3a;
+  --muted-foreground: #a3a8b6;
+  --accent: rgb(250 150 20 / 14%);
+  --accent-foreground: #ffd9a3;
+  --destructive: #ff7a5c;
+  --border: rgb(255 255 255 / 9%);
+  --input: rgb(255 255 255 / 14%);
+  --sidebar: #111319;
+  --sidebar-foreground: #c9ccd6;
+  --sidebar-primary: rgb(250 150 20 / 16%);
+  --sidebar-primary-foreground: #ffc27a;
+  --sidebar-accent: rgb(255 255 255 / 5%);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 7%);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 6%), 0 1px 2px rgb(0 0 0 / 30%), 0 16px 40px -20px rgb(0 0 0 / 60%);
+  --shadow-raised: 0 0 0 1px rgb(255 255 255 / 8%), 0 1px 2px rgb(0 0 0 / 35%);
+  --glow: radial-gradient(1200px 420px at 70% -120px, rgb(250 150 20 / 10%), transparent 70%);
+  --scroll-thumb: rgb(255 255 255 / 16%);
+  --scroll-thumb-hover: rgb(255 255 255 / 30%);
+}
+
+/* The active module in the sidebar: an amber bar at its left edge. */
+.lab-nav-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--amber);
+}
+
+/* ── Lab finish: soft depth on the shared primitives, without changing them for the site. */
+.lab-theme [data-slot="button"][data-variant="outline"],
+.lab-theme [data-slot="select-trigger"] {
+  background: var(--card);
+  border-color: transparent;
+  box-shadow: var(--shadow-raised);
+  transition: box-shadow 0.15s, transform 0.15s, background-color 0.15s;
+}
+.lab-theme [data-slot="button"][data-variant="outline"]:hover,
+.lab-theme [data-slot="select-trigger"]:hover {
+  background: var(--card);
+  box-shadow: var(--shadow-raised), 0 4px 12px -6px rgb(30 33 43 / 18%);
+}
+.lab-theme [data-slot="button"][data-variant="default"] {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 10%), transparent);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 12%) inset, 0 1px 2px rgb(0 0 0 / 20%);
+}
+.lab-theme [data-slot="select-content"] {
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+}
+.lab-theme :focus-visible {
+  outline-color: var(--amber);
 }
 
 /* ── Presentation mode: larger type (everything is rem-based), higher contrast,
@@ -282,22 +354,7 @@ html.presentation {
 html.presentation [data-chrome] {
   display: none !important;
 }
-/* The lab wrapper re-declares its tokens, so presentation mode re-darkens them there too, in mauve. */
-html.presentation.lab-theme,
-html.presentation .lab-theme {
-  --background: #1a110d;
-  --foreground: #fffbf2;
-  --card: #2a1c16;
-  --card-foreground: #fffbf2;
-  --popover: #2a1c16;
-  --popover-foreground: #fffbf2;
-  --primary: var(--light-bronze);
-  --primary-foreground: #1a110d;
-  --muted: #3a2820;
-  --muted-foreground: #eadfce;
-  --border: rgb(255 251 242 / 22%);
-  --input: rgb(255 251 242 / 28%);
-}
+/* In the lab, presentation mode switches on .dark, so it uses the dark lab palette above. */
 
 /* Formula panel: left-aligned display maths that scrolls instead of overflowing. */
 .formula .katex-display {
@@ -306,4 +363,46 @@ html.presentation .lab-theme {
 }
 .formula .katex-display > .katex {
   text-align: left;
+}
+
+/* ── Scrollbars, site and lab: thin, rounded, quiet until hovered. */
+:root {
+  --scroll-thumb: rgb(26 20 16 / 20%);
+  --scroll-thumb-hover: rgb(26 20 16 / 36%);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* A panel whose bar shows only while the pointer is over it (the lab sidebar). */
+.scroll-hover {
+  scrollbar-color: transparent transparent;
+}
+.scroll-hover:hover {
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+.scroll-hover::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+.scroll-hover:hover::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
 }

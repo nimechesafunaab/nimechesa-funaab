@@ -22,7 +22,7 @@ export const nav: (NavLink | { label: string; children: NavLink[] })[] = [
   { label: "People", children: peopleNav },
   { label: "Community", children: communityNav },
   { label: "Projects", href: "/projects" },
-  // { label: "Blog", href: "/blog" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -76,3 +76,38 @@ export interface Department {
   excoSession: string; // e.g. "2025/2026"
   about: { department: string[]; association: string[] }; // paragraphs
 }
+
+export type SiteEvent = {
+  id: number;
+  title: string;
+  description?: string;
+  location?: string;
+  starts_at: string; // ISO date-time, e.g. 2027-01-15T10:00:00+01:00
+  sample?: boolean;
+};
+
+export type Announcement = {
+  id: number;
+  title: string;
+  body: string;
+  file_url?: string; // memo PDF
+  published_at: string;
+  sample?: boolean;
+};
+
+export type ChatMessage = {
+  id: number;
+  author: string;
+  body: string;
+  created_at: string;
+};
+
+export type StudentOfWeek = {
+  id: number;
+  week_start: string; // the Monday, e.g. 2026-12-21
+  name: string;
+  level: string;
+  reason: string;
+  photo_url?: string;
+  sample?: boolean;
+};

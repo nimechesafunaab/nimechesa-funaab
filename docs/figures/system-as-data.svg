@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" font-family="Geist, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Presets, edits and scene files change the system; the solver reads it; the views, results and formulas are drawn from it.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#5f5852"/>
+    </marker>
+  </defs>
+  <rect width="760" height="290" fill="#ffffff"/>
+
+  <!-- Inputs -->
+  <g stroke="#e9e4df" stroke-width="1.2" fill="#f7f4f1">
+    <rect x="10" y="50" width="170" height="54" rx="8"/>
+    <rect x="10" y="118" width="170" height="54" rx="8"/>
+    <rect x="10" y="186" width="170" height="54" rx="8"/>
+  </g>
+  <g fill="#1a1410" font-size="13.5" font-weight="600" text-anchor="middle">
+    <text x="95" y="73">Presets</text>
+    <text x="95" y="141">Edits</text>
+    <text x="95" y="209">Scene file (.json)</text>
+  </g>
+  <g fill="#5f5852" font-size="11" text-anchor="middle">
+    <text x="95" y="91">textbook starting cases</text>
+    <text x="95" y="159">drag, sliders, toolbar</text>
+    <text x="95" y="227">save and load</text>
+  </g>
+
+  <!-- System -->
+  <rect x="230" y="90" width="150" height="110" rx="10" fill="#fff3ea" stroke="#c2500a" stroke-width="1.6"/>
+  <text x="305" y="132" fill="#1a1410" font-size="17" font-weight="700" text-anchor="middle">System</text>
+  <text x="305" y="152" fill="#5f5852" font-size="11.5" text-anchor="middle">plain data: parts,</text>
+  <text x="305" y="167" fill="#5f5852" font-size="11.5" text-anchor="middle">values and positions</text>
+
+  <!-- Solver -->
+  <rect x="430" y="90" width="140" height="110" rx="10" fill="#eef3ec" stroke="#4f7942" stroke-width="1.6"/>
+  <text x="500" y="126" fill="#1a1410" font-size="17" font-weight="700" text-anchor="middle">Solver</text>
+  <text x="500" y="146" fill="#5f5852" font-size="11.5" text-anchor="middle">pure functions,</text>
+  <text x="500" y="161" fill="#5f5852" font-size="11.5" text-anchor="middle">tested against</text>
+  <text x="500" y="176" fill="#5f5852" font-size="11.5" text-anchor="middle">textbook answers</text>
+
+  <!-- Outputs -->
+  <g stroke="#e9e4df" stroke-width="1.2" fill="#ffffff">
+    <rect x="610" y="38" width="140" height="48" rx="8"/>
+    <rect x="610" y="96" width="140" height="48" rx="8"/>
+    <rect x="610" y="154" width="140" height="48" rx="8"/>
+    <rect x="610" y="212" width="140" height="48" rx="8"/>
+  </g>
+  <g fill="#1a1410" font-size="13.5" font-weight="600" text-anchor="middle">
+    <text x="680" y="58">2D view</text>
+    <text x="680" y="116">3D view</text>
+    <text x="680" y="174">Results and charts</text>
+    <text x="680" y="232">Formulas</text>
+  </g>
+  <g fill="#5f5852" font-size="11" text-anchor="middle">
+    <text x="680" y="75">SVG drawing</text>
+    <text x="680" y="133">three.js model</text>
+    <text x="680" y="191">diagrams and tables</text>
+    <text x="680" y="249">with live values</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#5f5852" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M180 77 C205 77 205 125 228 125"/>
+    <path d="M180 145 L228 145"/>
+    <path d="M380 145 L428 145"/>
+    <path d="M570 145 C590 145 588 62 608 62"/>
+    <path d="M570 145 C590 145 588 120 608 120"/>
+    <path d="M570 145 C590 145 588 178 608 178"/>
+    <path d="M570 145 C590 145 588 236 608 236"/>
+  </g>
+  <path d="M182 213 C205 213 205 165 228 165" stroke="#5f5852" stroke-width="1.4" fill="none" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- The views also read the system itself (positions, labels) -->
+  <path d="M305 90 C305 40 430 32 520 32 C570 32 590 40 606 52" stroke="#c2500a" stroke-width="1.2" stroke-dasharray="4 4" fill="none" marker-end="url(#a)"/>
+  <text x="455" y="24" fill="#c2500a" font-size="10.5" text-anchor="middle" font-style="italic">views read the system too</text>
+</svg>

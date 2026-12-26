@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`)],
+  },
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 // Lesson notes are MDX with tables (GFM) and $…$ / $$…$$ maths rendered by KaTeX.

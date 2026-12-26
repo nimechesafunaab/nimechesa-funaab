@@ -4,7 +4,7 @@ import { GearIcon } from "@/components/site/motifs/GearIcon";
 import { Stagger, StaggerItem } from "@/components/site/motion/primitives";
 import { homeSections } from "@/lib/site/content";
 
-/** The home page's way into every section: folder-tab cards numbered /01 to /06. */
+/** The home page's way into every section: folder-tab cards numbered /01 to /08. */
 export function SectionLinks() {
   return (
     <Stagger className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">

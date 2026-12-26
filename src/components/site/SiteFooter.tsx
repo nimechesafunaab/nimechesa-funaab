@@ -35,7 +35,7 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="md:col-span-3">
             <p className="font-mono text-xs tracking-[0.2em] text-fern uppercase">Pages</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
-              {[{ label: "Home", href: "/" }, ...links, { label: "MechLab", href: "/lab" }].map((l) => (
+              {[{ label: "Home", href: "/" }, ...links].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-ink hover:text-tangerine-700">
                     {l.label}

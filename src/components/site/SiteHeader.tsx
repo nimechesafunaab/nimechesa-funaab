@@ -9,7 +9,6 @@ import { useState } from "react";
 import { LibraryLink } from "@/components/site/LibraryLink";
 import { GearIcon } from "@/components/site/motifs/GearIcon";
 import { EASE, SPRING } from "@/components/site/motion/primitives";
-import { PillLink } from "@/components/site/PillLink";
 import { nav } from "@/lib/site/content";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +31,7 @@ const mobileItem = { hidden: { opacity: 0, x: -12 }, shown: { opacity: 1, x: 0, 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [peopleOpen, setPeopleOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const close = () => setOpen(false);
 
   return (
@@ -78,14 +77,18 @@ export function SiteHeader() {
               const active = item.children.some((c) => isActive(pathname, c.href));
               return (
                 <li key={item.label}>
-                  <DropdownMenu.Root modal={false} open={peopleOpen} onOpenChange={setPeopleOpen}>
+                  <DropdownMenu.Root
+                    modal={false}
+                    open={openMenu === item.label}
+                    onOpenChange={(isOpen) => setOpenMenu(isOpen ? item.label : null)}
+                  >
                     <DropdownMenu.Trigger className={cn(linkClass(active), "group inline-flex items-center gap-1 outline-none")}>
                       {active && <ActivePill />}
                       {item.label}
                       <ChevronDown className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
                     </DropdownMenu.Trigger>
                     <AnimatePresence>
-                      {peopleOpen && (
+                      {openMenu === item.label && (
                         <DropdownMenu.Portal forceMount>
                           <DropdownMenu.Content forceMount asChild align="start" sideOffset={12}>
                             <motion.div
@@ -120,9 +123,6 @@ export function SiteHeader() {
         </nav>
 
         <LibraryLink className="ml-auto hidden py-1.5 sm:inline-flex lg:ml-2" />
-        <PillLink href="/lab" className="hidden sm:inline-flex">
-          MechLab
-        </PillLink>
 
         <button
           type="button"
@@ -176,9 +176,6 @@ export function SiteHeader() {
             </motion.ul>
             <div className="mt-2 grid gap-2 sm:hidden">
               <LibraryLink onClick={close} className="justify-center py-3" />
-              <PillLink href="/lab" className="justify-between">
-                MechLab
-              </PillLink>
             </div>
           </motion.nav>
         )}

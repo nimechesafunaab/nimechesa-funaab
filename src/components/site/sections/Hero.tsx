@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { motion } from "motion/react";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { GearStage } from "@/components/site/hero/GearStage";
@@ -115,21 +113,10 @@ export function Hero() {
 
           <div className="relative mx-auto flex h-full max-w-7xl flex-col px-5 pt-24 pb-8 sm:px-8 sm:pt-28 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6 lg:pt-20 lg:pb-12">
             <div className="relative z-10 lg:col-span-6">
-              <motion.div {...rise(0.05)}>
-              <Link
-                href="/lab"
-                className="group inline-flex items-center gap-2 rounded-full border border-rule bg-white py-1 pr-3 pl-1 text-xs font-medium text-ink transition-colors hover:border-fern"
-              >
-                <span className="rounded-full bg-fern px-2 py-0.5 font-semibold text-white">New</span>
-                MechLab: live engineering sandboxes
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              </motion.div>
-
               <h1
                 id="hero-title"
                 data-hero-title
-                className="mt-5 font-display text-[clamp(2.4rem,9.5vw,5.6rem)] leading-[0.95] lg:text-[clamp(3.5rem,6vw,5.25rem)] font-extrabold tracking-[-0.035em] text-maroon font-stretch-semi-expanded"
+                className="font-display text-[clamp(2.4rem,9.5vw,5.6rem)] leading-[0.95] lg:text-[clamp(3.5rem,6vw,5.25rem)] font-extrabold tracking-[-0.035em] text-maroon font-stretch-semi-expanded"
               >
                 <Line delay={0.12}>Engineering,</Line>
                 <Line delay={0.22}>

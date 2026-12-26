@@ -1,12 +1,15 @@
 import { z } from "zod";
 import {
   lecturerRanks,
+  type SiteEvent,
   type Department,
   type Exco,
   type Graduate,
   type Lecturer,
   type PostMeta,
   type Project,
+  type Announcement,
+  type StudentOfWeek,
 } from "@/types/site";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -65,3 +68,31 @@ export const departmentSchema = z.object({
   excoSession: z.string().regex(/^\d{4}\/\d{4}$/),
   about: z.object({ department: z.array(text(1200)).min(1), association: z.array(text(1200)).min(1) }),
 }) satisfies z.ZodType<Department>;
+
+export const eventSchema = z.object({
+  id: z.number().int().positive(),
+  title: text(120),
+  description: text(600).optional(),
+  location: text(120).optional(),
+  starts_at: z.iso.datetime({ offset: true }),
+  sample,
+}) satisfies z.ZodType<SiteEvent>;
+
+export const announcementSchema = z.object({
+  id: z.number().int().positive(),
+  title: text(160),
+  body: text(2000),
+  file_url: z.string().regex(/^\/memos\/.+\.pdf$/, "Memos are PDFs under /public/memos").optional(),
+  published_at: z.iso.datetime({ offset: true }),
+  sample,
+}) satisfies z.ZodType<Announcement>;
+
+export const studentOfWeekSchema = z.object({
+  id: z.number().int().positive(),
+  week_start: z.iso.date(),
+  name: text(80),
+  level: text(20),
+  reason: text(600),
+  photo_url: photo,
+  sample,
+}) satisfies z.ZodType<StudentOfWeek>;

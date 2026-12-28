@@ -62,7 +62,8 @@ export const metadata: Metadata = {
     siteName: "NiMechESa FUNAAB",
     title: "NiMechESa FUNAAB | Mechanical Engineering Students' Association",
     description:
-      "Explore the Mechanical Engineering community at FUNAAB. Meet lecturers and alumni, discover student projects, and stay updated with departmental activities.",
+      "Official website of NiMechESa FUNAAB, the Nigerian Mechanical Engineering Students' Association at the Federal University of Agriculture, Abeokuta. Meet our lecturers and alumni, explore final-year projects, discover departmental activities, and stay connected with the Mechanical Engineering community.",
+    // "Explore the Mechanical Engineering community at FUNAAB. Meet lecturers and alumni, discover student projects, and stay updated with departmental activities.",
     images: [
       {
         url: "/logo.jpeg",

@@ -18,7 +18,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nimechesafunaab.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? ""),
 
   title: {
     default: "NiMechESa FUNAAB | Mechanical Engineering Students' Association",

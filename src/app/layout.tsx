@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Poppins, Geist_Mono } from "next/font/google";
+import { Archivo, Poppins } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -9,10 +9,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 //   subsets: ["latin"],
 // });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// const geistMono = Geist_Mono({
+//   variable: "--font-geist-mono",
+//   subsets: ["latin"],
+// });
 
 const poppins = Poppins({
   variable: "--font-poppins",

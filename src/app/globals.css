@@ -24,9 +24,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-poppins);
+  --font-heading: var(--font-poppins);
   --font-display: var(--font-archivo);
   --color-tangerine: var(--tangerine);
   --color-tangerine-700: var(--tangerine-700);
@@ -153,7 +153,8 @@
   body {
     @apply bg-background text-foreground;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
@@ -257,16 +258,26 @@
   --chart-5: #c2341b;
   --sidebar: #ffffff;
   --sidebar-foreground: #3b3f4c;
-  --sidebar-primary: rgb(250 150 20 / 13%); /* active item: an amber tint with graphite text and an amber bar */
+  --sidebar-primary: rgb(
+    250 150 20 / 13%
+  ); /* active item: an amber tint with graphite text and an amber bar */
   --sidebar-primary-foreground: var(--graphite);
   --sidebar-accent: #f2f3f6;
   --sidebar-accent-foreground: var(--graphite);
   --sidebar-border: #ececf0;
   --sidebar-ring: var(--amber);
   /* Depth: a hairline highlight, a contact shadow and a soft ambient one. */
-  --shadow-card: 0 0 0 1px rgb(30 33 43 / 6%), 0 1px 2px rgb(30 33 43 / 5%), 0 12px 32px -16px rgb(30 33 43 / 18%);
-  --shadow-raised: 0 0 0 1px rgb(30 33 43 / 8%), 0 1px 1px rgb(30 33 43 / 6%), 0 2px 6px -2px rgb(30 33 43 / 10%);
-  --glow: radial-gradient(1200px 420px at 70% -120px, rgb(250 150 20 / 9%), transparent 70%);
+  --shadow-card:
+    0 0 0 1px rgb(30 33 43 / 6%), 0 1px 2px rgb(30 33 43 / 5%),
+    0 12px 32px -16px rgb(30 33 43 / 18%);
+  --shadow-raised:
+    0 0 0 1px rgb(30 33 43 / 8%), 0 1px 1px rgb(30 33 43 / 6%),
+    0 2px 6px -2px rgb(30 33 43 / 10%);
+  --glow: radial-gradient(
+    1200px 420px at 70% -120px,
+    rgb(250 150 20 / 9%),
+    transparent 70%
+  );
   --scroll-thumb: rgb(30 33 43 / 18%);
   --scroll-thumb-hover: rgb(30 33 43 / 32%);
 }
@@ -297,9 +308,15 @@ html.dark .lab-theme {
   --sidebar-accent: rgb(255 255 255 / 5%);
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 7%);
-  --shadow-card: 0 0 0 1px rgb(255 255 255 / 6%), 0 1px 2px rgb(0 0 0 / 30%), 0 16px 40px -20px rgb(0 0 0 / 60%);
+  --shadow-card:
+    0 0 0 1px rgb(255 255 255 / 6%), 0 1px 2px rgb(0 0 0 / 30%),
+    0 16px 40px -20px rgb(0 0 0 / 60%);
   --shadow-raised: 0 0 0 1px rgb(255 255 255 / 8%), 0 1px 2px rgb(0 0 0 / 35%);
-  --glow: radial-gradient(1200px 420px at 70% -120px, rgb(250 150 20 / 10%), transparent 70%);
+  --glow: radial-gradient(
+    1200px 420px at 70% -120px,
+    rgb(250 150 20 / 10%),
+    transparent 70%
+  );
   --scroll-thumb: rgb(255 255 255 / 16%);
   --scroll-thumb-hover: rgb(255 255 255 / 30%);
 }
@@ -322,16 +339,27 @@ html.dark .lab-theme {
   background: var(--card);
   border-color: transparent;
   box-shadow: var(--shadow-raised);
-  transition: box-shadow 0.15s, transform 0.15s, background-color 0.15s;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s,
+    background-color 0.15s;
 }
 .lab-theme [data-slot="button"][data-variant="outline"]:hover,
 .lab-theme [data-slot="select-trigger"]:hover {
   background: var(--card);
-  box-shadow: var(--shadow-raised), 0 4px 12px -6px rgb(30 33 43 / 18%);
+  box-shadow:
+    var(--shadow-raised),
+    0 4px 12px -6px rgb(30 33 43 / 18%);
 }
 .lab-theme [data-slot="button"][data-variant="default"] {
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 10%), transparent);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 12%) inset, 0 1px 2px rgb(0 0 0 / 20%);
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 10%),
+    transparent
+  );
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 12%) inset,
+    0 1px 2px rgb(0 0 0 / 20%);
 }
 .lab-theme [data-slot="select-content"] {
   border-color: transparent;

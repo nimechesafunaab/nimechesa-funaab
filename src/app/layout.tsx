@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
-import { Archivo, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Poppins } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const geistSans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
+// const geistSans = Geist({
+//   variable: "--font-sans",
+//   subsets: ["latin"],
+// });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// const geistMono = Geist_Mono({
+//   variable: "--font-geist-mono",
+//   subsets: ["latin"],
+// });
+
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: "400",
 });
 
 // Display face for the site: the width axis gives the wide, machined headline style.
@@ -31,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
+      className={`${poppins.variable} ${archivo.variable} h-full antialiased`}
       suppressHydrationWarning // the lab sets .dark on <html> before React loads (lib/labTheme.ts)
     >
       <body className="min-h-full flex flex-col">

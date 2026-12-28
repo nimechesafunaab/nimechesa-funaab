@@ -18,24 +18,21 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? ""),
-
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
   title: {
     default: "NiMechESa FUNAAB | Mechanical Engineering Students' Association",
     template: "%s | NiMechESa FUNAAB",
   },
-
   description:
     "Official website of NiMechESa FUNAAB, the Nigerian Mechanical Engineering Students' Association at the Federal University of Agriculture, Abeokuta. Meet our lecturers and alumni, explore final-year projects, discover departmental activities, and stay connected with the Mechanical Engineering community.",
-
   applicationName: "NiMechESa FUNAAB",
-
   icons: {
     icon: "/logo.jpeg",
     shortcut: "/logo.jpeg",
     apple: "/logo.jpeg",
   },
-
   keywords: [
     "NiMechESa FUNAAB",
     "NiMechESa",
@@ -48,20 +45,16 @@ export const metadata: Metadata = {
     "FUNAAB alumni",
     "Mechanical Engineering projects",
   ],
-
   authors: [
     {
       name: "NiMechESa FUNAAB",
     },
   ],
-
   creator: "NiMechESa FUNAAB",
   publisher: "NiMechESa FUNAAB",
-
   alternates: {
     canonical: "/",
   },
-
   openGraph: {
     type: "website",
     locale: "en_NG",
@@ -79,7 +72,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
     title: "NiMechESa FUNAAB | Mechanical Engineering Students' Association",
@@ -87,7 +79,6 @@ export const metadata: Metadata = {
       "The home of Mechanical Engineering students at FUNAAB. Explore projects, meet our community, and stay connected.",
     images: ["/logo.jpeg"],
   },
-
   robots: {
     index: true,
     follow: true,
@@ -99,7 +90,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-
   category: "education",
 };
 

@@ -11,8 +11,10 @@ import { GearIcon } from "@/components/site/motifs/GearIcon";
 import { EASE, SPRING } from "@/components/site/motion/primitives";
 import { nav } from "@/lib/site/content";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
-const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
+const isActive = (pathname: string, href: string) =>
+  pathname === href || pathname.startsWith(href + "/");
 const linkClass = (active: boolean) =>
   cn(
     "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:text-ink",
@@ -21,11 +23,20 @@ const linkClass = (active: boolean) =>
 
 /** The paper pill behind the current page's link; it slides from link to link as you navigate. */
 const ActivePill = () => (
-  <motion.span layoutId="nav-active" transition={SPRING} className="absolute inset-0 -z-10 rounded-full bg-paper" />
+  <motion.span
+    layoutId="nav-active"
+    transition={SPRING}
+    className="absolute inset-0 -z-10 rounded-full bg-paper"
+  />
 );
 
-const mobileList = { shown: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } };
-const mobileItem = { hidden: { opacity: 0, x: -12 }, shown: { opacity: 1, x: 0, transition: { duration: 0.35, ease: EASE } } };
+const mobileList = {
+  shown: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } },
+};
+const mobileItem = {
+  hidden: { opacity: 0, x: -12 },
+  shown: { opacity: 1, x: 0, transition: { duration: 0.35, ease: EASE } },
+};
 
 /** Floating pill header for the public site. Below lg the links fold into a menu panel. */
 export function SiteHeader() {
@@ -45,18 +56,32 @@ export function SiteHeader() {
         transition={{ duration: 0.6, ease: EASE }}
         className="mx-auto flex max-w-7xl items-center gap-2 rounded-full border border-rule bg-white/85 py-1.5 pr-1.5 pl-2 shadow-[0_10px_30px_-18px_rgb(26_20_16/0.45)] backdrop-blur-md"
       >
-        <Link href="/" className="group flex items-center gap-2.5 rounded-full pr-2" onClick={close}>
-          <span className="grid size-9 place-items-center rounded-full bg-tangerine text-ink">
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 rounded-full pr-2"
+          onClick={close}
+        >
+          {/* <span className="grid size-9 place-items-center rounded-full bg-tangerine text-ink">
             <GearIcon
               teeth={9}
               className="size-6 transition-transform duration-700 ease-out group-hover:rotate-[160deg] motion-reduce:transition-none"
             />
-          </span>
+          </span> */}
+          <Image
+            src="/logo.jpeg"
+            alt=""
+            width={36}
+            height={36}
+            preload
+            className="size-9 rounded-full object-cover"
+          />
           <span className="leading-none">
             <span className="block font-display text-base font-bold tracking-tight font-stretch-semi-expanded">
               NiMechESa
             </span>
-            <span className="block font-mono text-[10px] tracking-[0.25em] text-steel">FUNAAB</span>
+            <span className="block font-mono text-[10px] tracking-[0.25em] text-steel">
+              FUNAAB
+            </span>
           </span>
         </Link>
 
@@ -67,22 +92,35 @@ export function SiteHeader() {
                 const active = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
-                    <Link href={item.href} aria-current={active ? "page" : undefined} className={linkClass(active)}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={linkClass(active)}
+                    >
                       {active && <ActivePill />}
                       {item.label}
                     </Link>
                   </li>
                 );
               }
-              const active = item.children.some((c) => isActive(pathname, c.href));
+              const active = item.children.some((c) =>
+                isActive(pathname, c.href),
+              );
               return (
                 <li key={item.label}>
                   <DropdownMenu.Root
                     modal={false}
                     open={openMenu === item.label}
-                    onOpenChange={(isOpen) => setOpenMenu(isOpen ? item.label : null)}
+                    onOpenChange={(isOpen) =>
+                      setOpenMenu(isOpen ? item.label : null)
+                    }
                   >
-                    <DropdownMenu.Trigger className={cn(linkClass(active), "group inline-flex items-center gap-1 outline-none")}>
+                    <DropdownMenu.Trigger
+                      className={cn(
+                        linkClass(active),
+                        "group inline-flex items-center gap-1 outline-none",
+                      )}
+                    >
                       {active && <ActivePill />}
                       {item.label}
                       <ChevronDown className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
@@ -90,20 +128,37 @@ export function SiteHeader() {
                     <AnimatePresence>
                       {openMenu === item.label && (
                         <DropdownMenu.Portal forceMount>
-                          <DropdownMenu.Content forceMount asChild align="start" sideOffset={12}>
+                          <DropdownMenu.Content
+                            forceMount
+                            asChild
+                            align="start"
+                            sideOffset={12}
+                          >
                             <motion.div
                               initial={{ opacity: 0, y: -6, scale: 0.96 }}
                               animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.12 } }}
+                              exit={{
+                                opacity: 0,
+                                y: -4,
+                                scale: 0.98,
+                                transition: { duration: 0.12 },
+                              }}
                               transition={{ duration: 0.22, ease: EASE }}
-                              style={{ transformOrigin: "var(--radix-dropdown-menu-content-transform-origin)" }}
+                              style={{
+                                transformOrigin:
+                                  "var(--radix-dropdown-menu-content-transform-origin)",
+                              }}
                               className="z-[60] min-w-44 rounded-2xl border border-rule bg-white p-1.5 shadow-[0_20px_40px_-20px_rgb(26_20_16/0.45)]"
                             >
                               {item.children.map((c) => (
                                 <DropdownMenu.Item key={c.href} asChild>
                                   <Link
                                     href={c.href}
-                                    aria-current={isActive(pathname, c.href) ? "page" : undefined}
+                                    aria-current={
+                                      isActive(pathname, c.href)
+                                        ? "page"
+                                        : undefined
+                                    }
                                     className="block rounded-xl px-3 py-2 text-sm font-medium text-ink outline-none data-[highlighted]:bg-paper aria-[current=page]:text-tangerine-700"
                                   >
                                     {c.label}
@@ -153,20 +208,34 @@ export function SiteHeader() {
             aria-label="Main"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.15 } }}
+            exit={{
+              opacity: 0,
+              y: -8,
+              scale: 0.98,
+              transition: { duration: 0.15 },
+            }}
             transition={{ duration: 0.28, ease: EASE }}
             style={{ transformOrigin: "top right" }}
             className="mx-auto mt-2 max-h-[calc(100svh-6rem)] max-w-7xl overflow-y-auto rounded-3xl border border-rule bg-white p-3 shadow-[0_20px_40px_-24px_rgb(26_20_16/0.5)] lg:hidden"
           >
-            <motion.ul className="flex flex-col" variants={mobileList} initial="hidden" animate="shown">
+            <motion.ul
+              className="flex flex-col"
+              variants={mobileList}
+              initial="hidden"
+              animate="shown"
+            >
               {nav
-                .flatMap((item) => ("children" in item ? item.children : [item]))
+                .flatMap((item) =>
+                  "children" in item ? item.children : [item],
+                )
                 .map((l) => (
                   <motion.li key={l.href} variants={mobileItem}>
                     <Link
                       href={l.href}
                       onClick={close}
-                      aria-current={isActive(pathname, l.href) ? "page" : undefined}
+                      aria-current={
+                        isActive(pathname, l.href) ? "page" : undefined
+                      }
                       className="block rounded-2xl px-4 py-3 font-display text-xl font-semibold text-ink hover:bg-paper aria-[current=page]:text-tangerine-700"
                     >
                       {l.label}
